@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ecco",
+  "version": "1.0.0",
+  "identifier": "app.ecco.player",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Ecco",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 940,
+        "minHeight": 600,
+        "decorations": false,
+        "center": true,
+        "backgroundColor": "#14141a"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: https://coverartarchive.org https://*.archive.org; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPCACHE/covers/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "languages": [
+          "English",
+          "SimpChinese",
+          "Hindi",
+          "Spanish",
+          "Arabic",
+          "French",
+          "Portuguese",
+          "Russian"
+        ],
+        "displayLanguageSelector": true,
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "installer/header.bmp",
+        "sidebarImage": "installer/sidebar.bmp",
+        "startMenuFolder": "Ecco",
+        "compression": "lzma",
+        "template": "installer/installer.nsi",
+        "customLanguageFiles": {
+          "Hindi": "installer/languages/tauri-Hindi.nsh"
+        }
+      }
+    },
+    "publisher": "Ecco",
+    "shortDescription": "Local music player",
+    "longDescription": "Music player for your local library: playlists, favorites, pins, lyrics and listening stats, in 10 languages.",
+    "category": "Music",
+    "copyright": "© 2026 Ecco",
+    "resources": {
+      "app-icons/ecco-ocean.ico": "app-icons/ecco-ocean.ico",
+      "app-icons/ecco-menthe.ico": "app-icons/ecco-menthe.ico",
+      "app-icons/ecco-or.ico": "app-icons/ecco-or.ico"
+    }
+  },
+  "mainBinaryName": "Ecco"
+}
